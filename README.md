@@ -28,29 +28,31 @@ This project measures how well a simple workload scales when it is spread across
 
 ```
 PDC-A5-23F-0609/
-├── question1/          MPI point-to-point programs (Q1a, Q1b, Q1c)
-├── question2/          MPI collective programs (Q2a, Q2b, Q2c)
-├── src/
-│   ├── main.py         runs everything end-to-end
-│   ├── metrics.py      computes the performance metrics
-│   └── plot.py         generates the figures
-├── results/
-│   ├── raw_timings.csv
-│   └── metrics.csv
-├── figures/            all generated plots
+├── question1/              MPI point-to-point programs (Q1a, Q1b, Q1c)
+├── question2/              MPI collective programs (Q2a, Q2b, Q2c)
+├── question3/              Parallel Performance Analyzer
+│   ├── src/
+│   │   ├── main.py         runs everything end-to-end
+│   │   ├── metrics.py      computes the performance metrics
+│   │   └── plot.py         generates the figures
+│   ├── results/
+│   │   ├── raw_timings.csv
+│   │   └── metrics.csv
+│   ├── figures/            all generated plots
+│   └── requirements.txt
 ├── README.md
-├── requirements.txt
 └── .gitignore
 ```
 
 ## Installation and usage
 
 ```bash
+cd question3
 pip install -r requirements.txt
 python src/main.py
 ```
 
-This single command runs the timing experiments, writes `results/raw_timings.csv`, computes `results/metrics.csv`, prints the metrics table and saves all five figures to `figures/`. Run it from the repository root. The 10^8 runs take several minutes.
+This single command runs the timing experiments, writes `results/raw_timings.csv`, computes `results/metrics.csv`, prints the metrics table and saves all five figures to `figures/`. Run it from inside the `question3` folder. The 10^8 runs take several minutes.
 
 ## Results
 
@@ -74,19 +76,19 @@ Ts = serial time, Tp = parallel time (median of 5 runs).
 ## Figures
 
 ### Execution time vs. number of workers
-![Execution time](figures/execution_time.png)
+![Execution time](question3/figures/execution_time.png)
 
 ### Speedup vs. number of workers (with ideal linear speedup)
-![Speedup](figures/speedup.png)
+![Speedup](question3/figures/speedup.png)
 
 ### Efficiency vs. number of workers
-![Efficiency](figures/efficiency.png)
+![Efficiency](question3/figures/efficiency.png)
 
 ### Total overhead vs. number of workers
-![Overhead](figures/overhead.png)
+![Overhead](question3/figures/overhead.png)
 
 ### Dashboard (all four plots)
-![Dashboard](figures/dashboard.png)
+![Dashboard](question3/figures/dashboard.png)
 
 ## Analysis
 
